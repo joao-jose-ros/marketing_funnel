@@ -49,8 +49,8 @@ Fonte: [Marketing Funnel by Olist — Kaggle](https://www.kaggle.com/datasets/ol
 
 ## 💡 Insights em Formato de Negócio
 
-Cada achado abaixo segue a lógica que separa quem só consulta dado de quem
-pensa como analista de growth: **pergunta de negócio → métrica certa → resposta**.
+Cada achado abaixo segue o formato pergunta de negócio → métrica → resposta,
+para deixar explícito o raciocínio por trás de cada recomendação.
 
 ### 1. "Por que temos leads convertendo bem, mas não sabemos de onde eles vêm?"
 - **Métrica:** atribuição de canal / qualidade de tracking
@@ -146,8 +146,8 @@ pensa como analista de growth: **pergunta de negócio → métrica certa → res
 ## ▶️ Como Rodar
 
 ```bash
-git clone <https://github.com/joao-jose-ros/marketing_funnel.git>
-cd marketing-funnel-olist
+git clone https://github.com/joao-jose-ros/marketing_funnel.git
+cd marketing_funnel
 pip install -r requirements.txt
 jupyter notebook marketing_funnel.ipynb
 ```
@@ -172,4 +172,4 @@ marketing-funnel-olist/
 
 ## 👤 Autor
 **João José R. O. Silva**
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-João%20José-0077B5?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/joao-jose-ribeiro-oliveira-silva/
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-João%20José-0077B5?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/joao-jose-ribeiro-oliveira-silva/)
