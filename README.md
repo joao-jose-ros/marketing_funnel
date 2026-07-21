@@ -146,7 +146,7 @@ pensa como analista de growth: **pergunta de negócio → métrica certa → res
 ## ▶️ Como Rodar
 
 ```bash
-git clone <url-do-repositorio>
+git clone <https://github.com/joao-jose-ros/marketing_funnel.git>
 cd marketing-funnel-olist
 pip install -r requirements.txt
 jupyter notebook marketing_funnel.ipynb
