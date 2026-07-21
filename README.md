@@ -6,26 +6,25 @@
 
 # Marketing Funnel Olist — Growth, CRM & Segmentação de Vendedores
 
-Análise do funil de aquisição de vendedores da Olist — do primeiro contato
-(Marketing Qualified Lead) até o fechamento do negócio — com foco em
-identificar por que o funil vaza, quais canais realmente performam, e
-quais perfis de vendedor merecem mais investimento comercial.
+Análise do funil de aquisição de vendedores da Olist, do primeiro contato
+até o fechamento do negócio. O objetivo foi entender onde o funil perde
+informação, quais canais realmente trazem resultado, e se todos os
+vendedores que fecham negócio merecem o mesmo nível de atenção comercial.
 
 ---
 
-## 📌 Pergunta de Negócio
+## Pergunta de Negócio
 
-> O funil de aquisição de vendedores está convertendo bem, mas a empresa
-> sabe explicar **por quê**? E, entre os vendedores que fecham negócio,
-> todos merecem o mesmo esforço comercial?
-
-Este projeto responde isso combinando três frentes: **growth** (funil e
-canais de aquisição), **CRM** (performance de time comercial) e
-**segmentação de clientes** (personas de vendedor por valor).
+O funil converte razoavelmente bem, mas isso não significa que a empresa
+sabe explicar o porquê. E entre os vendedores que fecham negócio, será
+que todos merecem o mesmo esforço do time comercial? Este projeto tenta
+responder isso olhando pra três frentes: o funil de aquisição (growth),
+a performance do time comercial (CRM) e o perfil dos vendedores que
+fecham negócio (segmentação).
 
 ---
 
-## 🗂️ Dados
+## Dados
 
 | Arquivo | Linhas | Descrição |
 |---|---|---|
@@ -36,81 +35,86 @@ Fonte: [Marketing Funnel by Olist — Kaggle](https://www.kaggle.com/datasets/ol
 
 ---
 
-## 🔧 Metodologia
+## Metodologia
 
-1. **Limpeza e preparação** — conversão de tipos, tratamento de nulos como categoria própria (não descarte), remoção de colunas com preenchimento abaixo de 8%
-2. **EDA temporal e de canal** — volume de leads por mês, por canal, por landing page
-3. **Funil de conversão** — taxa de conversão por canal, cruzada com volume (não isolada)
-4. **Teste de hipótese** — investigação da origem `unknown` via distribuição por SDR
-5. **Segmentação (clustering)** — K-Means sobre atributos categóricos de vendedor, para formar personas
-6. **Tradução em recomendação de negócio** — cada achado técnico vira uma ação priorizada
-
----
-
-## 💡 Insights em Formato de Negócio
-
-Cada achado abaixo segue o formato pergunta de negócio → métrica → resposta,
-para deixar explícito o raciocínio por trás de cada recomendação.
-
-### 1. "Por que temos leads convertendo bem, mas não sabemos de onde eles vêm?"
-- **Métrica:** atribuição de canal / qualidade de tracking
-- **Achado:** a origem `unknown` representa **14,5%** da base (1.159 leads) e tem a
-  **maior taxa de conversão de todas (16,6%)** — volume grande demais pra ser ruído
-- **Hipótese testada e refutada:** poderia ser prospecção ativa de SDRs
-  específicos, não capturada por UTM. Comparando a participação de cada
-  SDR dentro de `unknown` vs. sua participação no total geral de deals, a
-  diferença foi pequena (~1–2 pontos percentuais) — os mesmos SDRs de
-  maior volume geral aparecem em `unknown` de forma proporcional, não
-  desproporcional
-- **Resposta certa:** o problema é **falha de rastreamento de origem no
-  CRM/formulário**, não um canal escondido. Corrigir a captura de UTM é
-  a ação certa — redirecionar budget de canal com base nisso seria erro
-
-### 2. "Todo canal de aquisição merece o mesmo investimento?"
-- **Métrica:** conversão segmentada por canal, cruzada com volume
-- **Achado:** `email` converte a apenas **3,0%**, bem abaixo da média
-  (11,8%); `organic_search` e `paid_search` combinam bom volume com boa
-  conversão (~12%) e sustentam a maior parte dos fechamentos absolutos
-- **Resposta certa:** realocar orçamento — reduzir aposta em `email` (ou
-  revisar nutrição/qualidade de lista) e escalar `organic_search`/`paid_search`
-
-### 3. "Todo vendedor fechado merece o mesmo esforço comercial?"
-- **Métrica:** segmentação por valor (clustering), não média geral da base
-- **Achado:** um clustering K-Means sobre `business_segment`, `lead_type`
-  e `business_type` revelou personas de vendedor com receita média muito
-  diferente entre si — os clusters de maior ticket médio são também os
-  de menor volume, um padrão clássico de growth (muito lead de baixo
-  ticket, pouco lead de alto ticket)
-- **Resposta certa:** priorizar tempo de SDR/SR pras personas de maior
-  ticket médio, em vez de distribuir esforço comercial igualmente por
-  toda a carteira
-
-### 4. "Por que 94,65% da base declara receita mensal zero?"
-- **Métrica:** qualidade do dado coletado no formulário/CRM
-- **Achado:** `declared_monthly_revenue` tem quase zero variância na
-  maior parte da base — por isso foi **excluída da entrada do
-  clustering** (usada só para descrever os clusters depois de formados,
-  não para defini-los)
-- **Resposta certa:** investigar se é falha de design do formulário
-  (campo opcional, sem incentivo de preenchimento) antes de assumir que
-  é ausência real de faturamento — é um risco de decisão de negócio
-  baseada em dado ruim, não necessariamente um fato sobre os vendedores
+1. Limpeza e preparação dos dados — conversão de tipos, tratamento de nulos como categoria própria em vez de descarte, remoção de colunas com preenchimento abaixo de 8%
+2. Análise exploratória temporal e por canal — volume de leads por mês, por canal, por landing page
+3. Funil de conversão — taxa de conversão por canal, olhando volume junto, não só a taxa isolada
+4. Teste de uma hipótese sobre a origem `unknown`, comparando sua distribuição por SDR
+5. Segmentação de vendedores com K-Means sobre atributos categóricos, formando personas
+6. Tradução de cada achado técnico numa recomendação de negócio
 
 ---
 
-## ✅ Recomendações Práticas
+## Insights em Formato de Negócio
+
+Cada achado abaixo segue o formato pergunta → métrica → resposta, pra
+deixar claro o raciocínio por trás de cada recomendação.
+
+### 1. Por que temos leads convertendo bem, mas não sabemos de onde eles vêm?
+
+A origem `unknown` representa 14,5% da base (1.159 leads) e tem a maior
+taxa de conversão entre todos os canais, 16,6% — volume grande demais
+pra tratar como ruído.
+
+A primeira hipótese foi que isso pudesse ser prospecção ativa de alguns
+SDRs específicos, sem UTM pra rastrear. Testando: comparei a participação
+de cada SDR dentro de `unknown` com a participação dele no total geral de
+deals, e a diferença ficou pequena, em torno de 1 a 2 pontos percentuais.
+Os SDRs de maior volume geral aparecem em `unknown` de forma proporcional,
+não desproporcional — então essa hipótese caiu.
+
+O quadro que fica é mais simples: parece ser falha de rastreamento de
+origem no CRM ou no formulário, e a recomendação é corrigir a captura de
+UTM, não redirecionar orçamento de canal com base nesse número.
+
+### 2. Todo canal de aquisição merece o mesmo investimento?
+
+`email` converte só 3,0%, bem abaixo da média geral de 11,8%. Já
+`organic_search` e `paid_search` combinam bom volume com boa conversão
+(por volta de 12%) e sustentam a maior parte dos fechamentos.
+
+Faz sentido realocar orçamento: reduzir aposta em `email` (ou revisar a
+nutrição e a qualidade da lista) e escalar `organic_search` e
+`paid_search`.
+
+### 3. Todo vendedor fechado merece o mesmo esforço comercial?
+
+Rodei um clustering K-Means sobre `business_segment`, `lead_type` e
+`business_type`, e as personas resultantes têm receita média bem
+diferente entre si. Curiosamente, os clusters de ticket mais alto também
+são os de menor volume — um padrão comum em growth: muito lead de baixo
+ticket, pouco lead de alto ticket.
+
+Isso indica priorizar o tempo de SDR/SR pras personas de maior ticket
+médio, em vez de distribuir esforço igual pra toda a carteira.
+
+### 4. Por que 94,65% da base declara receita mensal zero?
+
+`declared_monthly_revenue` tem praticamente nenhuma variância na maior
+parte da base, então ela saiu da entrada do clustering — entrou só depois,
+pra descrever os clusters já formados, não pra definir os grupos.
+
+Vale investigar se isso é falha de design do formulário (campo opcional,
+sem incentivo pra preencher) antes de assumir que os vendedores realmente
+não faturam nada. Tomar decisão de negócio em cima desse número, hoje, é
+arriscado.
+
+---
+
+## Recomendações Práticas
 
 | Prioridade | Ação | Métrica de acompanhamento |
 |---|---|---|
-| 🔴 Alta | Corrigir rastreamento de UTM/origem no CRM | % de leads em `unknown` |
-| 🔴 Alta | Priorizar SDR/SR pras personas de maior ticket | Receita média por persona |
-| 🟡 Média | Revisar nutrição/qualidade de lista do canal `email` | Taxa de conversão por canal |
-| 🟡 Média | Escalar investimento em `organic_search` / `paid_search` | Volume de deals fechados por canal |
-| 🟢 Baixa | Investigar causa da alta taxa de receita zero declarada | % de `declared_monthly_revenue = 0` |
+| Alta | Corrigir rastreamento de UTM/origem no CRM | % de leads em `unknown` |
+| Alta | Priorizar SDR/SR pras personas de maior ticket | Receita média por persona |
+| Média | Revisar nutrição/qualidade de lista do canal `email` | Taxa de conversão por canal |
+| Média | Escalar investimento em `organic_search` / `paid_search` | Volume de deals fechados por canal |
+| Baixa | Investigar causa da alta taxa de receita zero declarada | % de `declared_monthly_revenue = 0` |
 
 ---
 
-## 📊 Visualizações
+## Visualizações
 
 - Volume de leads por mês e por canal (sazonalidade da aquisição)
 - Taxa de conversão por canal, com volume
@@ -119,31 +123,31 @@ para deixar explícito o raciocínio por trás de cada recomendação.
 
 ---
 
-## ⚠️ Limitações e Próximos Passos
+## Limitações e Próximos Passos
 
-- O dataset termina no momento do fechamento do negócio — não há dado de
-  comportamento do vendedor **depois** de entrar na plataforma. O
-  próximo passo natural, se houvesse esse dado, seria **retenção/churn**:
-  o vendedor continua ativo e vendendo após 3, 6, 12 meses?
-- Nenhum teste estatístico formal de significância foi aplicado à
-  diferença de conversão entre canais — a leitura de "diferença real"
-  se apoiou em comparação de volume, não em teste de hipótese formal
-  (próximo passo natural: qui-quadrado ou teste de proporções)
-- `declared_monthly_revenue` como está coletada hoje não é confiável o
-  suficiente para orientar decisão financeira — precisaria de auditoria
-  na fonte antes de qualquer uso em produção
+O dataset termina no momento do fechamento do negócio, então não há dado
+sobre o comportamento do vendedor depois de entrar na plataforma. Se
+existisse esse dado, o próximo passo natural seria olhar retenção e
+churn: o vendedor continua ativo e vendendo depois de 3, 6, 12 meses?
+
+Também não apliquei nenhum teste estatístico formal de significância na
+diferença de conversão entre canais — a leitura se apoiou em comparação
+de volume, não em um teste de hipótese formal como qui-quadrado. E
+`declared_monthly_revenue`, do jeito que está coletada hoje, não é
+confiável o suficiente pra orientar decisão financeira sem antes passar
+por uma auditoria na fonte.
 
 ---
 
-## 🛠️ Stack Técnica
+## Stack Técnica
 
-- **Python 3.11**
-- **Pandas** — leitura, limpeza e agregação dos dados
-- **Matplotlib** — visualizações (séries temporais, rankings)
-- **Scikit-learn** — segmentação de vendedores (`KMeans`, `StandardScaler`)
-- **NumPy** — suporte numérico (transformação de escala)
+- Python 3.11
+- Pandas — leitura, limpeza e agregação dos dados
+- Matplotlib — visualizações (séries temporais, rankings)
+- Scikit-learn — segmentação de vendedores (`KMeans`, `StandardScaler`)
+- NumPy — suporte numérico (transformação de escala)
 
-## ▶️ Como Rodar
+## Como Rodar
 
 ```bash
 git clone https://github.com/joao-jose-ros/marketing_funnel.git
@@ -156,6 +160,8 @@ Os dois arquivos `.csv` precisam estar na mesma pasta do notebook (ou
 ajuste os caminhos de `pd.read_csv` nas primeiras células).
 
 ---
+
+## Estrutura do Projeto
 
 ## 📁 Estrutura do Projeto
 
