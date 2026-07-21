@@ -176,6 +176,6 @@ marketing-funnel-olist/
 ```
 
 
-## 👤 Autor
+##  Autor
 **João José R. O. Silva**
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-João%20José-0077B5?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/joao-jose-ribeiro-oliveira-silva/)
